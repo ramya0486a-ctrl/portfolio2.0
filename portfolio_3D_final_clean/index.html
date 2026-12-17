@@ -1,0 +1,380 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ramya P Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: full-viewport canvas hero (cursor-tracked character), glass pill nav on top, name + bio bottom-left; sections continue in the same sampled red. */
+:root {
+  --bg: #9a1918;            /* sampled from the video's bottom edge so hero and page join without a seam */
+  --bg-deep: #7d1212;
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.78);
+  --line: rgba(255, 255, 255, 0.26);
+  --glass: rgba(255, 255, 255, 0.14);
+  --cream: #ffe6d6;
+  --font-script: "Dancing Script", "Brush Script MT", cursive;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+/* custom magnetic cursor */
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 100; opacity: 0; transition: opacity .25s; border-radius: 50%; }
+.cur-dot { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #fff; box-shadow: 0 0 14px 3px rgba(255,255,255,.75); }
+.cur-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid rgba(255,255,255,.7); background: rgba(255,255,255,.05); transition: opacity .25s, width .25s, height .25s, margin .25s, background .25s; box-shadow: 0 0 26px rgba(255,255,255,.22); }
+.cur-ring.hot { width: 68px; height: 68px; margin: -34px 0 0 -34px; background: rgba(255,255,255,.18); }
+.has-cursor .cur-dot, .has-cursor .cur-ring { opacity: 1; }
+.cur-hide .cur-dot, .cur-hide .cur-ring { opacity: 0 !important; }
+
+/* nav pill */
+.nav { position: fixed; z-index: 50; left: 50%; transform: translateX(-50%); top: calc(14px + env(safe-area-inset-top, 0px)); display: flex; gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 30px rgba(60,0,0,.25); }
+.nav a { padding: 8px 20px; border-radius: 999px; text-decoration: none; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; transition: background .2s; }
+.nav a:hover { background: rgba(255,255,255,.22); }
+
+/* hero */
+.hero { position: relative; height: 100svh; min-height: 540px; overflow: hidden; background: var(--bg); }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(70,0,0,.6) 0%, rgba(70,0,0,.18) 34%, transparent 56%); }
+.hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.hero-inner { max-width: 1240px; margin-inline: auto; padding-left: clamp(0px, 3vw, 40px); }
+.hi { margin: 0; font-size: 14px; letter-spacing: .42em; text-transform: uppercase; color: var(--cream); }
+h1 { margin: 0; font-family: var(--font-script); font-weight: 700; font-size: clamp(76px, 11vw, 160px); line-height: .95; text-shadow: 0 6px 28px rgba(60,0,0,.45); }
+.bio { margin: 10px 0 0; max-width: 340px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); text-shadow: 0 1px 12px rgba(60,0,0,.5); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; pointer-events: auto; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; text-decoration: none; font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: .04em; border: 1.5px solid #fff; transition: transform .2s, background .2s, color .2s; }
+.pill:hover { transform: translateY(-2px); }
+.pill.solid { background: #fff; color: #8a1313; }
+.pill.solid:hover { background: var(--cream); }
+.pill.glass { background: var(--glass); color: #fff; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.pill.glass:hover { background: rgba(255,255,255,.28); }
+.pill svg { width: 16px; height: 16px; }
+.loading { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); transition: opacity .6s; pointer-events: none; }
+.loading.done { opacity: 0; }
+
+/* sections */
+.wrap { max-width: 1160px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 84px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+.sec-head h2 { margin: 0; padding-top: 8px; font-size: 13px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--cream); }
+.lead { margin: 0; max-width: 26em; font-family: var(--font-script); font-weight: 600; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.2; text-wrap: balance; }
+.project { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding-block: 34px; border-top: 1px solid var(--line); }
+.project:first-of-type { margin-top: 38px; }
+.project > div { min-width: 0; }
+.tag { padding-top: 8px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
+.project h3 { margin: 0 0 12px; font-family: var(--font-script); font-weight: 700; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+.project p { margin: 0 0 16px; max-width: 62ch; color: var(--ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; }
+.chips.tech li { background: #fff; border-color: #fff; color: #8a1313; font-weight: 700; }
+.chips + .chips { margin-top: 10px; }
+.skills { margin: 36px 0 0; }
+.skill-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding-block: 20px; border-top: 1px solid var(--line); align-items: baseline; }
+.skill-row dt { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
+.skill-row dd { margin: 0; display: flex; flex-wrap: wrap; column-gap: 12px; min-width: 0; font-size: clamp(18px, 2vw, 22px); }
+.skill-row dd span:not(:last-child)::after { content: "/"; margin-left: 12px; color: var(--cream); }
+.study { display: grid; grid-template-columns: 200px 1fr; gap: 24px; margin-top: 38px; }
+.study h3 { margin: 0 0 6px; font-family: var(--font-script); font-size: clamp(28px, 3.2vw, 38px); line-height: 1.15; }
+.study p { margin: 0; color: var(--ink-soft); }
+.stat { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 14px 0 0; font-size: 14px; }
+.stat b { color: var(--cream); font-weight: 700; }
+.certs { margin-top: 22px; }
+.mail { margin: 0; font-family: var(--font-script); font-weight: 700; font-size: clamp(30px, 6vw, 72px); line-height: 1.1; overflow-wrap: anywhere; user-select: all; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.where { margin: 18px 0 0; color: var(--ink-soft); font-size: 14px; }
+footer { padding-block: 28px calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--ink-soft); }
+
+@media (max-width: 820px) {
+  .sec-head, .project, .skill-row, .study { grid-template-columns: 1fr; gap: 10px; }
+  .tag, .sec-head h2 { padding-top: 0; }
+  .nav a { padding: 8px 14px; font-size: 11.5px; letter-spacing: .12em; }
+  .bio { font-size: 14px; max-width: 300px; }
+  .pill { padding: 11px 20px; font-size: 13px; }
+  .loading { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pill, .cur-ring { transition: none; } }
+
+/* ---- time greeting bubble ---- */
+.greet{position:absolute;z-index:7;max-width:min(260px,70vw);padding:12px 20px;border-radius:22px 22px 22px 6px;background:#fff7f0;color:#6b0f0f;font-family:var(--font-script);font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:1.15;box-shadow:0 10px 30px rgba(60,0,0,.35);opacity:0;transform:translateY(8px) scale(.92);transform-origin:0 100%;pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.2,1.4,.4,1)}
+.greet.show{opacity:1;transform:none}
+.greet small{display:block;margin-top:2px;font:500 12px var(--font-body);letter-spacing:.04em;color:#8a3a3a}
+@media (prefers-reduced-motion: reduce){.greet{transition:opacity .2s;transform:none}}
+</style>
+
+<div class="cur-dot" id="curDot" aria-hidden="true"></div>
+<div class="cur-ring" id="curRing" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="hero">
+  <canvas id="stage" role="img" aria-label="Ramya looking toward your cursor"></canvas>
+  <div class="greet" id="greet" role="status" aria-live="polite"></div>
+  <div class="scrim"></div>
+  <div class="hero-text">
+    <div class="hero-inner">
+      <p class="hi">Hi, I'm</p>
+      <h1>Ramya</h1>
+      <p class="bio">Aspiring full stack developer from Rajapalayam. I build user-friendly web apps with HTML, CSS, JavaScript, Python and Flask. B.C.A. student, class of 2027.</p>
+      <div class="cta-row">
+        <a class="pill solid" href="#about">Resume
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="pill glass" href="#contact">Let's Talk</a>
+      </div>
+    </div>
+  </div>
+  <div class="loading" id="loading" role="status">Loading 0%</div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Work</h2>
+        <p class="lead">Three full applications, each with its own dashboards and roles.</p>
+      </div>
+
+      <article class="project">
+        <div class="tag">Learning platform</div>
+        <div>
+          <h3>Learning Management System</h3>
+          <p>A learning platform with login and registration, course browsing, online tests, assignments, progress tracking and live classes. It has admin and instructor dashboards, a certificate feature, search, and a chatbot called Star Buddy.</p>
+          <ul class="chips tech" aria-label="Technologies"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+          <ul class="chips" aria-label="Features"><li>My Learning</li><li>Online tests</li><li>Assignments</li><li>Live classes</li><li>Notifications</li><li>Announcements</li><li>Star Buddy chatbot</li><li>Certificates</li></ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="tag">Campus system</div>
+        <div>
+          <h3>CAMS, College Academic Management System</h3>
+          <p>Manages students, staff, faculty, attendance, marks, events and courses. Admin, student and faculty each get their own dashboard. It adds an AI Tutor, AI-based performance prediction and a Top 10 Gold Medallist ranking.</p>
+          <ul class="chips tech" aria-label="Technologies"><li>Python</li><li>Flask</li></ul>
+          <ul class="chips" aria-label="Features"><li>Attendance</li><li>Marks</li><li>Events</li><li>AI Tutor</li><li>Performance prediction</li><li>Top 10 ranking</li><li>Notifications</li></ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="tag">E-commerce</div>
+        <div>
+          <h3>Shopping App</h3>
+          <p>A full shopping flow: sign-up and login, product details, advanced search, cart, wishlist, checkout and payment, plus profile and address management. Orders, reviews and ratings, customer support, security settings and an admin dashboard sit behind it.</p>
+          <ul class="chips tech" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <ul class="chips" aria-label="Features"><li>Cart</li><li>Wishlist</li><li>Checkout and payment</li><li>Order management</li><li>Reviews and ratings</li><li>Admin dashboard</li><li>Customer support</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>About</h2>
+        <p class="lead">A B.C.A. student who likes building user-friendly web applications, from the login screen to the admin dashboard.</p>
+      </div>
+      <dl class="skills">
+        <div class="skill-row"><dt>Frontend</dt><dd><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></dd></div>
+        <div class="skill-row"><dt>Backend</dt><dd><span>Python</span><span>Flask</span></dd></div>
+        <div class="skill-row"><dt>Database</dt><dd><span>SQL</span></dd></div>
+        <div class="skill-row"><dt>Tools</dt><dd><span>VS Code</span><span>GitHub</span><span>Spyder</span><span>Photoshop</span><span>Illustrator</span><span>CorelDRAW</span><span>Canva</span><span>MS Office</span></dd></div>
+        <div class="skill-row"><dt>Languages</dt><dd><span>Tamil</span><span>English</span></dd></div>
+      </dl>
+      <div class="study">
+        <div class="tag">Education</div>
+        <div>
+          <h3>Arumugham Palaniguru Arts and Science College for Women</h3>
+          <p>Bachelor of Computer Applications, currently pursuing</p>
+          <p class="stat"><span>CGPA <b>7.5</b></span><span>Expected <b>2027</b></span></p>
+          <ul class="chips certs" aria-label="Certificates and courses"><li>Graphic Design</li><li>Full Stack Development</li><li>AI &ndash; Data Scientist</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Contact</h2>
+        <div>
+          <p class="mail" id="mail">ramya0486a@gmail.com</p>
+          <div class="actions">
+            <button class="pill solid" id="copy" type="button">Copy email</button>
+            <a class="pill glass" href="https://github.com/ramya0486a-ctrl" target="_blank" rel="noopener">GitHub profile</a>
+          </div>
+          <p class="where">Open to entry-level Full Stack Developer roles. Based in Rajapalayam, Tamil Nadu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span>Ramya P<span id="bye"></span></span><span>Full Stack Developer, B.C.A. 2027</span></footer>
+
+<script>
+(function () {
+  /* ---- character frames: 90 pre-extracted 1920x1080 WebP frames around the 360 degree gaze ring ---- */
+  var N = 90, TH0 = -41.5914, STEP = 4;      // angle of frame 0 and spacing, degrees (screen space, y down)
+  var VW = 1280, VH = 720, FX = 640, FY = 290;   // source frame size and face centre in it
+  var hero = document.getElementById('hero');
+  var canvas = document.getElementById('stage');
+  var ctx = canvas.getContext('2d', { alpha: false });
+  var loadingEl = document.getElementById('loading');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var imgs = new Array(N), center = null, loaded = 0;
+
+  function load(src) {
+    return new Promise(function (res) {
+      var i = new Image(); i.decoding = 'async';
+      i.onload = function () { res(i); }; i.onerror = function () { res(null); };
+      i.src = src;
+    });
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  load('frames/center.webp').then(function (c) { center = c; lastPick = null; });
+  for (var k = 0; k < N; k++) (function (k) {
+    load('frames/f' + pad(k) + '.webp').then(function (im) {
+      imgs[k] = im; loaded++;
+      loadingEl.textContent = 'Loading ' + Math.round(loaded / N * 100) + '%';
+      if (loaded === N) loadingEl.classList.add('done');
+    });
+  })(k);
+
+  /* ---- canvas sizing (cover) ---- */
+  var W = 0, H = 0, S = 1, OX = 0, OY = 0, lastPick = null;
+  function resize() {
+    var r = hero.getBoundingClientRect();
+    W = r.width; H = r.height;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    S = Math.max(W / VW, H / VH);
+    OX = (W - VW * S) / 2; OY = (H - VH * S) / 2;
+    lastPick = null;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ---- pointer -> angle ---- */
+  var px = null, py = null, lastMove = 0, inDead = true, sm = 0, haveSm = false;
+  function onMove(e) {
+    var r = hero.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top; lastMove = performance.now();
+  }
+  window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('pointerdown', onMove, { passive: true });
+
+  function lerpAngle(a, b, t) { var d = ((b - a + 540) % 360) - 180; return a + d * t; }
+
+  var visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
+
+  function nearestLoaded(i) {
+    for (var d = 0; d < N / 2; d++) {
+      var a = imgs[(i + d) % N], b = imgs[(i - d + N) % N];
+      if (a) return a; if (b) return b;
+    }
+    return null;
+  }
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!visible || document.hidden) return;
+    var fx = OX + FX * S, fy = OY + FY * S;
+    var diag = Math.hypot(W, H);
+    var active = !reduce && px !== null && (now - lastMove) < 4500;
+    var pick = center;
+    if (active) {
+      var dx = px - fx, dy = py - fy, dist = Math.hypot(dx, dy);
+      var enter = 0.09 * diag, leave = 0.11 * diag;
+      inDead = inDead ? dist < leave : dist < enter;
+      if (!inDead) {
+        var target = Math.atan2(dy, dx) * 180 / Math.PI;
+        if (!haveSm) { sm = target; haveSm = true; }
+        sm = lerpAngle(sm, target, 0.26);
+        var idx = ((Math.round((sm - TH0) / STEP) % N) + N) % N;
+        pick = imgs[idx] || nearestLoaded(idx) || center;
+      } else { haveSm = false; }
+    } else { inDead = true; haveSm = false; }
+    if (!pick) return;
+    if (pick !== lastPick) {      // exactly one crisp frame at full opacity, no blending
+      ctx.drawImage(pick, OX, OY, VW * S, VH * S);
+      lastPick = pick;
+    }
+  }
+  requestAnimationFrame(tick);
+
+  /* time-based greeting when the page opens */
+  var greetEl = document.getElementById('greet');
+  /* Hello-type greetings only: morning until noon, afternoon noon to 5 PM, evening from 5 PM onward.
+     'Good night' is a goodbye, never a first hello, so it appears only as a farewell in the footer. */
+  function greetingFor(d) {
+    var h = d.getHours();
+    if (h >= 5 && h < 12) return { t: 'Good morning!', s: 'Welcome to my portfolio' };
+    if (h >= 12 && h < 17) return { t: 'Good afternoon!', s: 'Welcome to my portfolio' };
+    return { t: 'Good evening!', s: 'Welcome to my portfolio' };   // 5 PM through the night and the small hours
+  }
+  function placeGreet() {
+    var x = OX + (FX + 215) * S, y = OY + (FY - 190) * S;
+    var gw = greetEl.offsetWidth || 220, gh = greetEl.offsetHeight || 70;
+    x = Math.max(12, Math.min(W - gw - 12, x)); y = Math.max(70, Math.min(H - gh - 12, y));
+    greetEl.style.left = x + 'px'; greetEl.style.top = y + 'px';
+  }
+  var hr = new Date().getHours();
+  if (hr >= 21 || hr < 5) document.getElementById('bye').textContent = ' \u00b7 Good night, thanks for visiting!';   // farewell only
+  var g = greetingFor(new Date());
+  greetEl.innerHTML = g.t + '<small>' + g.s + '</small>';
+  window.addEventListener('resize', placeGreet);
+  setTimeout(function () {
+    placeGreet(); greetEl.classList.add('show');
+    setTimeout(function () { greetEl.classList.remove('show'); }, 6500);
+  }, 700);
+
+  /* ---- magnetic cursor ---- */
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  if (fine) {
+    var root = document.documentElement, dot = document.getElementById('curDot'), ring = document.getElementById('curRing');
+    root.classList.add('has-cursor');
+    var cx = 0, cy = 0, rx = 0, ry = 0, seen = false;
+    window.addEventListener('pointermove', function (e) {
+      cx = e.clientX; cy = e.clientY;
+      if (!seen) { seen = true; rx = cx; ry = cy; }
+      dot.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+      var t = e.target && e.target.closest ? e.target.closest('a, button') : null;
+      ring.classList.toggle('hot', !!t);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { root.classList.add('cur-hide'); });
+    document.addEventListener('pointerenter', function () { root.classList.remove('cur-hide'); });
+    (function loop() {
+      rx += (cx - rx) * 0.16; ry += (cy - ry) * 0.16;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---- copy email ---- */
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    var el = document.getElementById('mail');
+    function done() { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy email'; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      copy.textContent = 'Selected, press copy';
+    }
+    try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
